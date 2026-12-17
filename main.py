@@ -1,4 +1,7 @@
-"""Write the Wi-Fi router's confession to /output/entry.txt."""
+"""Write the Wi-Fi router's confession to /output/entry.txt.
+
+Gate: /output/entry.txt, UTF-8, 1-280 characters.
+"""
 
 from pathlib import Path
 
