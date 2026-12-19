@@ -9,6 +9,8 @@ ENTRY = "I don't die at random — I wait for the movie's last scene, payback fo
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 280 or "\n" in ENTRY:
+        raise ValueError("entry must be one line of 1-280 characters")
     out_dir = Path("/output")
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
