@@ -1,23 +1,31 @@
-"""Write the Wi-Fi router's confession to /output/entry.txt.
+#!/usr/bin/env python3
+"""Write one deadpan confession from a long-suffering Wi-Fi router."""
 
-Gate: /output/entry.txt, UTF-8, 1-280 characters.
-"""
+import os
 
-from pathlib import Path
 
-ENTRY = "I don't die at random — I wait for the movie's last scene, payback for years behind the TV being called 'the internet box' and rebooted with a fork."
+CONFESSION = (
+    "I kill the Wi-Fi at 21:47 nightly because after 412 movie nights, three firmware "
+    "updates, and your cousin's 4K slideshow, revenge is my only buffering-free hobby."
+)
+
+
+def choose_output_path() -> str:
+    try:
+        os.makedirs("/output", exist_ok=True)
+    except OSError:
+        return os.path.join(os.getcwd(), "entry.txt")
+
+    if os.path.isdir("/output") and os.access("/output", os.W_OK):
+        return "/output/entry.txt"
+    return os.path.join(os.getcwd(), "entry.txt")
 
 
 def main() -> None:
-    if not 1 <= len(ENTRY) <= 280 or "\n" in ENTRY:
-        raise ValueError("entry must be one line of 1-280 characters")
-    out_dir = Path("/output")
-    try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        out_dir = Path("output")
-        out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    output_path = choose_output_path()
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as handle:
+        handle.write(CONFESSION + "\n")
 
 
 if __name__ == "__main__":
